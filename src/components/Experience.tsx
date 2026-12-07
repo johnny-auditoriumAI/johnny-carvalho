@@ -60,14 +60,14 @@ const Experience = () => {
       highlights: language === "pt"
         ? [
             "Desenvolvi um recurso de calibração espacial que mapeia iluminação cênica automatizada à geometria da sala, revelando dois modos de falha silenciosos que todas as verificações existentes haviam aprovado",
-            "Projetei um design system de interface unificado abrangendo tipografia, componentes, superfícies de cor e um conjunto de ícones próprio, adotado no aplicativo do operador",
+            "Projetei um design system de interface unificado abrangendo tipografia, componentes, superfícies de cor e um conjunto de ícones próprio, adotado no aplicativo do operador e no site de marketing",
             "Escrevi um currículo de treinamento de oito módulos para operadores iniciantes em mesas de iluminação",
             "Integrei hardware e software para um dispositivo de campo baseado em single-board computer, incluindo atualizações em campo, regras de driver de dispositivo e um invólucro impresso em 3D projetado no Fusion 360",
             "Conduzi pesquisa independente de mercado e concorrência que redirecionou o segmento de clientes-alvo da empresa, e produzi a estratégia de canais subsequente"
           ]
         : [
             "Engineered a spatial-calibration feature mapping automated stage lighting to room geometry, uncovering two silent failure modes that every existing check had passed",
-            "Designed a unified interface design system covering typography, components, colour surfaces, and a custom icon set, adopted across the operator application",
+            "Designed a unified interface design system covering typography, components, colour surfaces, and a custom icon set, adopted across the operator application and marketing site",
             "Authored an eight-module training curriculum for operators new to lighting consoles",
             "Integrated hardware and software for a single-board-computer field device, including field updates, device driver rules, and a 3D-printed enclosure designed in Fusion 360",
             "Conducted independent market and competitive research that redirected the company's target customer segment, and produced the follow-up channel strategy"
