@@ -27,6 +27,8 @@ const translations: Record<Language, Record<string, string>> = {
     "hero.view": "View",
     
     // Projects in Hero
+    "project.auditorium.title": "Auditorium AI",
+    "project.auditorium.course": "Auditorium • UI + CAD",
     "project.mie243.title": "High-Speed Camera Robot",
     "project.mie243.course": "MIE243 Design Project",
     "project.catvision.title": "Cat Vision",
@@ -118,6 +120,8 @@ const translations: Record<Language, Record<string, string>> = {
     "hero.view": "Ver",
     
     // Projects in Hero
+    "project.auditorium.title": "Auditorium AI",
+    "project.auditorium.course": "Auditorium • UI + CAD",
     "project.mie243.title": "Robô de Câmera de Alta Velocidade",
     "project.mie243.course": "Projeto de Design MIE243",
     "project.catvision.title": "Cat Vision",

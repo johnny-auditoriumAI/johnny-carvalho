@@ -11,6 +11,7 @@ import catVisionCode from "@/assets/projects/catvision-code-screenshot.png";
 import aps112Device from "@/assets/projects/aps112-device.png";
 import dotEnergyCard from "@/assets/projects/dot-energy-card.jpg";
 import coronaKillerThumbnail from "@/assets/projects/corona-killer-thumbnail.jpg";
+import auditoriumCard from "@/assets/projects/auditorium-card.webp";
 
 const Hero = () => {
   const { t, language } = useLanguage();
@@ -25,34 +26,41 @@ const Hero = () => {
   const projects = [
     {
       id: "01",
+      title: t("project.auditorium.title"),
+      course: t("project.auditorium.course"),
+      route: "/projects/auditorium-ai-design",
+      image: auditoriumCard,
+    },
+    {
+      id: "02",
       title: t("project.mie243.title"),
       course: t("project.mie243.course"),
       route: "/projects/mie243",
       image: mie243Render,
     },
     {
-      id: "02",
+      id: "03",
       title: t("project.catvision.title"),
       course: t("project.catvision.course"),
       route: "/projects/cat-vision",
       image: catVisionCode,
     },
     {
-      id: "03",
+      id: "04",
       title: t("project.aps112.title"),
       course: t("project.aps112.course"),
       route: "/projects/aps112",
       image: aps112Device,
     },
     {
-      id: "04",
+      id: "05",
       title: t("project.dotenergy.title"),
       course: t("project.dotenergy.course"),
       route: "/projects/dot-energy",
       image: dotEnergyCard,
     },
     {
-      id: "05",
+      id: "06",
       title: t("project.coronakiller.title"),
       course: t("project.coronakiller.course"),
       route: "/projects/corona-killer",
@@ -72,8 +80,11 @@ const Hero = () => {
   const getFontSizeClass = () => {
     if (!hoveredProject) return "text-4xl sm:text-5xl md:text-7xl lg:text-9xl";
     const length = hoveredProject.length;
+    // A single long word (e.g. "AUDITORIUM") can't wrap, so it needs a smaller size to fit the column
+    const longestWord = Math.max(...hoveredProject.split(/\s+/).map((word) => word.length));
     if (length > 20) return "text-2xl sm:text-3xl md:text-5xl lg:text-7xl";
     if (length > 15) return "text-3xl sm:text-4xl md:text-6xl lg:text-8xl";
+    if (longestWord > 8) return "text-4xl sm:text-5xl md:text-7xl lg:text-7xl xl:text-8xl";
     return "text-4xl sm:text-5xl md:text-7xl lg:text-9xl";
   };
 
@@ -148,7 +159,7 @@ const Hero = () => {
       
       {/* Project cards row */}
       <div id="projects" className="container mx-auto px-4 sm:px-6 pb-6 sm:pb-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 w-full">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 w-full">
           {projects.map((project) => {
             const isHovered = hoveredProject === project.title;
             const hasHover = hoveredProject !== null;
