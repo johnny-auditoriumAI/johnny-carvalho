@@ -33,6 +33,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      # GitHub Pages has no rewrite rules, so a direct load or refresh of any
+      # route (e.g. /projects/mie243) 404s. Pages serves 404.html for unknown
+      # paths; making it the app shell lets react-router resolve the route.
+      - name: SPA fallback for deep links
+        run: cp dist/index.html dist/404.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
