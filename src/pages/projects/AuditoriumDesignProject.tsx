@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Box, Lightbulb, MonitorSmartphone, Rocket } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -7,7 +7,10 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";
 import AuditoriumMark from "@/components/AuditoriumMark";
-import uiControl from "@/assets/projects/auditorium-ui-control.webp";
+import uiControlDark from "@/assets/projects/auditorium-ui-control-dark.webp";
+import uiControlLight from "@/assets/projects/auditorium-ui-control-light.webp";
+import uiHome from "@/assets/projects/auditorium-ui-home.webp";
+import uiIcons from "@/assets/projects/auditorium-ui-icons.webp";
 import uiVenues from "@/assets/projects/auditorium-ui-venues.webp";
 import uiTutorial from "@/assets/projects/auditorium-ui-tutorial.webp";
 import uiPhoneReasoning from "@/assets/projects/auditorium-ui-phone-reasoning.webp";
@@ -40,43 +43,66 @@ const AuditoriumDesignProject = () => {
         "Auditorium AI listens to a venue's music and drives its DMX lighting rig automatically. An operator still needs to see what the system is doing and step in when the room calls for it, and the hardware has to be set up by people who are not lighting technicians. During my summer as Lead Design Engineer I worked on both ends of that: the operator dashboard, and the CAD for the box it runs on.",
       uiTitle: "The Operator Console",
       uiIntro:
-        "Between June 2 and June 13, 2026 I made 51 commits to the dashboard's frontend, pairing with an AI coding assistant for implementation. The work was less about new features than about making one screen legible under pressure: an operator glances at it in a dark room, mid-set, often on a phone.",
+        "I worked on the dashboard's frontend in two passes, 71 commits in all, pairing with an AI coding assistant for implementation. From June 2 to 13 I made the existing screen legible under pressure. From June 26 to July 5 I rolled the V2 “Quiet Revision” brand out across every surface of the app. Everything below is the current build, shown with demo data.",
       uiStats: [
-        { value: "51", label: "frontend commits" },
-        { value: "14 → 3", label: "background shades, now a surface ramp" },
-        { value: "3", label: "typefaces, one job each" },
-        { value: "2", label: "form factors: desktop and phone" },
+        { value: "71", label: "frontend commits, June–July 2026" },
+        { value: "59", label: "branded icons, no generic ones left" },
+        { value: "2", label: "themes, light and dark" },
+        { value: "1", label: "accent colour: rust" },
       ],
+      shotLabel: "Control Manager",
+      themeLabel: "Dashboard theme",
+      themeNames: ["Dark", "Light"] as [string, string],
       uiMainCaption:
-        "Control Manager at my last commit (June 13, 2026), shown with demo data: the live rig in the centre, the system's reasoning and operator instructions beneath it, manual overrides and presets in the right rail.",
-      decisionsTitle: "Design decisions",
+        "Control Manager in the current build, shown with demo data: the live rig in the centre, the system's reasoning and operator instructions beneath it, overrides and presets in the right rail. Switch the theme to see both.",
+      groundwork: {
+        label: "June 2–13",
+        title: "Groundwork",
+        body: "The first pass made the existing screen readable for someone glancing at it in a dark room, mid-set.",
+        items: [
+          "About fourteen near-duplicate dark greys collapsed into three surface tokens",
+          "One shared button system with consistent hover, focus and disabled states",
+          "The stage viewer redrawn by fixture role, with pan and zoom",
+          "Panels renamed to plain Reasoning and Instructions, and the “AI Hub” label dropped",
+        ],
+      },
+      rollout: {
+        label: "June 26 – July 5",
+        title: "The V2 rollout",
+        body: "The second pass took the V2 brand from a single tab to the whole app.",
+      },
       decisions: [
         {
-          title: "Type with a job",
-          body: "Montserrat for display and headings, Inter for everything read, JetBrains Mono with tabular figures for channel data. It replaced Oswald and five separate monospace stacks.",
+          title: "One brand on every surface",
+          body: "I applied the V2 brand to the Home tab first, then rolled it across the app: sidebar and top bar, Control Manager, Venue Manager, boot screens, billing and settings, and the rig canvas, all on one token set. The old purple gradients were purged.",
         },
         {
-          title: "Three surfaces, not fourteen",
-          body: "About fourteen near-duplicate dark greys collapsed into three tokens: screen base, panels, and raised menus. Depth now means something.",
+          title: "Two typefaces, one job each",
+          body: "Inter for everything read, JetBrains Mono for numbers and technical labels: BPM, DMX channels, intensity. Both are self-hosted, because the venue PC may be offline.",
         },
         {
-          title: "Buttons look like buttons",
-          body: "One shared button system with consistent hover, focus and disabled states. Status tags were flattened to a dot and a label so they stop reading as clickable.",
+          title: "Light and dark, the operator's choice",
+          body: "A theme toggle in the sidebar footer. In light, the stage turns to paper, but fixture colours stay untouched because they are live DMX data, and near-white fixtures get a contour so they don't disappear.",
         },
         {
-          title: "Emphasis by subtraction",
-          body: "The brand gradient had spread to nearly every button and heading, which flattened all emphasis. I reserved it for data visualisation and the main action buttons, and took the energy meter and multiplier off the control screen.",
+          title: "Rust carries the emphasis",
+          body: "Gradient action buttons were flattened to solid fills. The audio visualiser became 24 flat rust bars, one per band of the planned spectrum payload, with amplitude read through height and opacity.",
         },
         {
-          title: "AI as the surface, not the pitch",
-          body: "Panels renamed to plain Reasoning and Instructions, and the “AI Hub” label dropped, so the AI is presented as the control surface itself rather than an advertised tool.",
+          title: "A branded icon set",
+          body: "59 icons on one contract (24 px grid, 2 px stroke, squared terminals), mirrored from the Figma source and wired through every screen. The only inline SVGs left are the logo and the rig's fixture shapes, which are data, not chrome.",
         },
         {
-          title: "A stage you can read at a glance",
-          body: "Fixtures drawn by role (washes as circles, moving heads as trapezoids with a pan pointer, specials as diamonds), intensity shown as glow, inside a pan-and-zoom world that keeps spacing fixed across screen sizes.",
+          title: "Shape carries meaning",
+          body: "Static status tags use a square marker. The round, pulsing dot is reserved for LIVE, so a red status tag can't be mistaken for the live indicator.",
         },
       ],
-      venuesCaption: "Venue Manager: the fixture patch, with DMX start channel and footprint in tabular mono.",
+      iconsCaption: "The icon set as it ships: 59 icons, rendered from the dashboard's source. IconLive carries the set's only rust accent.",
+      homeTitle: "The box on the home screen",
+      homeBody:
+        "The dashboard opens on the edge box itself. The Home tab renders the enclosure in 3D in the browser: it leans toward the cursor, sits on a contact shadow, and its status LED blinks while a show is live. It is the same model as the CAD in the next section, so the first thing an operator sees is the hardware sitting in their booth.",
+      homeCaption: "Home tab in the current build, dark theme, with demo data.",
+      venuesCaption: "Venue Manager in the light theme: the fixture patch, with DMX start channel and footprint in tabular mono, and square status markers.",
       tutorialCaption: "Guided tour: the rig is framed before the tour starts, so each highlighted control is already on screen.",
       phoneTitle: "On the phone",
       phoneBody:
@@ -108,20 +134,20 @@ const AuditoriumDesignProject = () => {
       drawingCaption:
         "Generated from the same CAD: third-angle top, front and right views with an isometric. Dimensions in millimetres, measured from the model.",
       contributions: [
-        "51 frontend commits on the operator dashboard",
-        "Typography tokens: three typefaces, tabular figures for data",
+        "71 frontend commits on the operator dashboard",
+        "App-wide rollout of the V2 brand, light and dark",
+        "59-icon branded set replacing every generic icon",
+        "3D edge-box Home tab with a live status LED",
         "Three-level surface ramp replacing ~14 greys",
-        "Shared button and status-tag styles",
         "Stage viewer redesign with pan and zoom",
         "Phone navigation and swipeable control bar",
-        "Guided tour that frames the rig first",
         "Enclosure design in Fusion 360",
         "Component packaging and panel layout",
         "3D-printed body and lid",
       ],
-      tools: ["Fusion 360", "3D Printing", "React", "TypeScript", "CSS", "Responsive Design", "Interaction Design", "Git"],
+      tools: ["Fusion 360", "3D Printing", "React", "TypeScript", "CSS", "p5.js (WebGL)", "Responsive Design", "Interaction Design", "Git"],
       reflection:
-        "Working on the screen and the box in the same summer made the overlap obvious: both are interfaces for someone with their hands full in a dark room. On the dashboard, most of the gains came from taking things away: fourteen greys down to three, one button style, fewer labels announcing the AI. On the enclosure the pressure ran the other way, fitting everything the software needs into one printed shell with every connector reachable from outside. In both cases the job was the same: decide what the operator should never have to think about.",
+        "Working on the screen and the box in the same summer made the overlap obvious: both are interfaces for someone with their hands full in a dark room. On the dashboard, most of the gains came from taking things away: fourteen greys down to three, gradients flattened to one rust accent, generic icons replaced by one consistent set. On the enclosure the pressure ran the other way, fitting everything the software needs into one printed shell with every connector reachable from outside. The two met on the Home tab, where the box is the first thing the operator sees. In both cases the job was the same: decide what the operator should never have to think about.",
       experienceLink: "Read about the full internship",
     },
     pt: {
@@ -135,43 +161,66 @@ const AuditoriumDesignProject = () => {
         "A Auditorium AI ouve a música de um local e controla automaticamente seu rig de iluminação DMX. Mesmo assim, o operador precisa ver o que o sistema está fazendo e intervir quando o público pede, e o hardware precisa ser instalado por pessoas que não são técnicos de iluminação. Durante meu verão como Engenheiro de Design Líder trabalhei nas duas pontas: o painel do operador e o CAD da caixa em que ele roda.",
       uiTitle: "O Console do Operador",
       uiIntro:
-        "Entre 2 e 13 de junho de 2026 fiz 51 commits no frontend do painel, trabalhando com um assistente de programação com IA na implementação. O trabalho foi menos sobre novos recursos e mais sobre tornar uma única tela legível sob pressão: o operador olha para ela numa sala escura, no meio do set, muitas vezes pelo celular.",
+        "Trabalhei no frontend do painel em duas etapas, 71 commits no total, com um assistente de programação com IA na implementação. De 2 a 13 de junho tornei a tela existente legível sob pressão. De 26 de junho a 5 de julho levei a marca V2 “Quiet Revision” para todas as superfícies do app. Tudo o que aparece abaixo é a versão atual, com dados de demonstração.",
       uiStats: [
-        { value: "51", label: "commits no frontend" },
-        { value: "14 → 3", label: "tons de fundo, agora uma escala de superfícies" },
-        { value: "3", label: "fontes, cada uma com uma função" },
-        { value: "2", label: "formatos: desktop e celular" },
+        { value: "71", label: "commits no frontend, junho e julho de 2026" },
+        { value: "59", label: "ícones da marca, nenhum genérico restante" },
+        { value: "2", label: "temas, claro e escuro" },
+        { value: "1", label: "cor de destaque: rust" },
       ],
+      shotLabel: "Control Manager",
+      themeLabel: "Tema do painel",
+      themeNames: ["Escuro", "Claro"] as [string, string],
       uiMainCaption:
-        "Control Manager no meu último commit (13 de junho de 2026), com dados de demonstração: o rig ao vivo no centro, o raciocínio do sistema e as instruções do operador abaixo, controles manuais e presets na coluna da direita.",
-      decisionsTitle: "Decisões de design",
+        "Control Manager na versão atual, com dados de demonstração: o rig ao vivo no centro, o raciocínio do sistema e as instruções do operador abaixo, controles e presets na coluna da direita. Alterne o tema para ver os dois.",
+      groundwork: {
+        label: "2–13 de junho",
+        title: "A base",
+        body: "A primeira etapa tornou a tela existente legível para quem olha de relance numa sala escura, no meio do set.",
+        items: [
+          "Cerca de quatorze cinzas escuros quase idênticos viraram três tokens de superfície",
+          "Um sistema de botões compartilhado, com estados consistentes de hover, foco e desabilitado",
+          "O visualizador do palco redesenhado pela função de cada refletor, com pan e zoom",
+          "Painéis com nomes simples, Reasoning e Instructions, e o rótulo “AI Hub” removido",
+        ],
+      },
+      rollout: {
+        label: "26 de junho – 5 de julho",
+        title: "A implantação da V2",
+        body: "A segunda etapa levou a marca V2 de uma única aba para o app inteiro.",
+      },
       decisions: [
         {
-          title: "Cada fonte com uma função",
-          body: "Montserrat para títulos, Inter para todo o texto de leitura, JetBrains Mono com algarismos tabulares para dados de canais. Substituiu a Oswald e cinco pilhas monoespaçadas diferentes.",
+          title: "Uma marca em todas as superfícies",
+          body: "Apliquei a marca V2 primeiro na aba Home e depois no app inteiro: barras lateral e superior, Control Manager, Venue Manager, telas de inicialização, cobrança e configurações, e o canvas do rig, tudo sobre um único conjunto de tokens. Os antigos gradientes roxos saíram.",
         },
         {
-          title: "Três superfícies, não quatorze",
-          body: "Cerca de quatorze cinzas escuros quase idênticos viraram três tokens: base da tela, painéis e menus elevados. Profundidade agora tem significado.",
+          title: "Duas fontes, cada uma com uma função",
+          body: "Inter para todo o texto de leitura, JetBrains Mono para números e rótulos técnicos: BPM, canais DMX, intensidade. As duas ficam hospedadas localmente, porque o PC do local pode estar offline.",
         },
         {
-          title: "Botões parecem botões",
-          body: "Um sistema de botões compartilhado com estados consistentes de hover, foco e desabilitado. As tags de status viraram um ponto e um rótulo, para não parecerem clicáveis.",
+          title: "Claro e escuro, à escolha do operador",
+          body: "Um seletor de tema no rodapé da barra lateral. No tema claro o palco vira papel, mas as cores dos refletores não mudam, porque são dados DMX ao vivo, e refletores quase brancos ganham um contorno para não sumirem.",
         },
         {
-          title: "Ênfase por subtração",
-          body: "O gradiente da marca tinha se espalhado por quase todos os botões e títulos, o que anulava a ênfase. Reservei-o para visualização de dados e para os botões de ação principais, e tirei o medidor e o multiplicador de energia da tela de controle.",
+          title: "O rust carrega a ênfase",
+          body: "Os botões de ação com gradiente viraram cores sólidas. O visualizador de áudio virou 24 barras rust retas, uma por banda do espectro planejado, com a amplitude lida pela altura e pela opacidade.",
         },
         {
-          title: "A IA como superfície, não como propaganda",
-          body: "Os painéis passaram a se chamar simplesmente Reasoning e Instructions, e o rótulo “AI Hub” saiu, para que a IA seja a própria superfície de controle e não uma ferramenta anunciada.",
+          title: "Um conjunto de ícones da marca",
+          body: "59 ícones sobre um mesmo contrato (grade de 24 px, traço de 2 px, terminais retos), espelhados da fonte no Figma e aplicados em todas as telas. Os únicos SVGs inline que restaram são o logo e as formas dos refletores no rig, que são dados, não interface.",
         },
         {
-          title: "Um palco legível num relance",
-          body: "Refletores desenhados pela função (washes como círculos, moving heads como trapézios com indicador de pan, especiais como losangos), intensidade mostrada como brilho, num mundo com pan e zoom que mantém o espaçamento em qualquer tela.",
+          title: "A forma carrega significado",
+          body: "Tags de status estáticas usam um marcador quadrado. O ponto redondo pulsante fica reservado para LIVE, para que uma tag vermelha não seja confundida com o indicador ao vivo.",
         },
       ],
-      venuesCaption: "Venue Manager: o patch de refletores, com canal DMX inicial e número de canais em fonte mono tabular.",
+      iconsCaption: "O conjunto de ícones como é entregue: 59 ícones renderizados a partir do código do painel. O IconLive tem o único detalhe rust do conjunto.",
+      homeTitle: "A caixa na tela inicial",
+      homeBody:
+        "O painel abre na própria edge box. A aba Home renderiza o invólucro em 3D no navegador: ele se inclina na direção do cursor, apoia-se numa sombra de contato, e o LED de status pisca enquanto um show está ao vivo. É o mesmo modelo do CAD na próxima seção, então a primeira coisa que o operador vê é o hardware que está na cabine dele.",
+      homeCaption: "Aba Home na versão atual, tema escuro, com dados de demonstração.",
+      venuesCaption: "Venue Manager no tema claro: o patch de refletores, com canal DMX inicial e número de canais em fonte mono tabular, e marcadores de status quadrados.",
       tutorialCaption: "Tour guiado: o rig é enquadrado antes do tour começar, então cada controle destacado já está na tela.",
       phoneTitle: "No celular",
       phoneBody:
@@ -203,20 +252,20 @@ const AuditoriumDesignProject = () => {
       drawingCaption:
         "Gerada a partir do mesmo CAD: vistas superior, frontal e lateral direita no terceiro diedro, mais uma isométrica. Cotas em milímetros, medidas no modelo.",
       contributions: [
-        "51 commits no frontend do painel do operador",
-        "Tokens de tipografia: três fontes, algarismos tabulares para dados",
+        "71 commits no frontend do painel do operador",
+        "Implantação da marca V2 no app inteiro, clara e escura",
+        "Conjunto de 59 ícones da marca substituindo todos os genéricos",
+        "Aba Home com a edge box em 3D e LED de status ao vivo",
         "Escala de três superfícies substituindo ~14 cinzas",
-        "Estilos compartilhados de botões e tags de status",
         "Redesign do visualizador do palco com pan e zoom",
         "Navegação no celular e barra de controles com deslize",
-        "Tour guiado que enquadra o rig primeiro",
         "Projeto do invólucro no Fusion 360",
         "Acomodação dos componentes e layout dos painéis",
         "Corpo e tampa impressos em 3D",
       ],
-      tools: ["Fusion 360", "Impressão 3D", "React", "TypeScript", "CSS", "Design Responsivo", "Design de Interação", "Git"],
+      tools: ["Fusion 360", "Impressão 3D", "React", "TypeScript", "CSS", "p5.js (WebGL)", "Design Responsivo", "Design de Interação", "Git"],
       reflection:
-        "Trabalhar na tela e na caixa no mesmo verão deixou a sobreposição evidente: as duas são interfaces para alguém com as mãos ocupadas numa sala escura. No painel, a maior parte dos ganhos veio de tirar coisas: quatorze cinzas viraram três, um único estilo de botão, menos rótulos anunciando a IA. No invólucro a pressão foi no sentido contrário, encaixar tudo o que o software precisa numa única carcaça impressa com todos os conectores acessíveis por fora. Nos dois casos o trabalho foi o mesmo: decidir no que o operador nunca deveria precisar pensar.",
+        "Trabalhar na tela e na caixa no mesmo verão deixou a sobreposição evidente: as duas são interfaces para alguém com as mãos ocupadas numa sala escura. No painel, a maior parte dos ganhos veio de tirar coisas: quatorze cinzas viraram três, gradientes viraram um único destaque rust, ícones genéricos viraram um conjunto consistente. No invólucro a pressão foi no sentido contrário, encaixar tudo o que o software precisa numa única carcaça impressa com todos os conectores acessíveis por fora. Os dois se encontraram na aba Home, onde a caixa é a primeira coisa que o operador vê. Nos dois casos o trabalho foi o mesmo: decidir no que o operador nunca deveria precisar pensar.",
       experienceLink: "Leia sobre o estágio completo",
     },
   };
@@ -280,18 +329,39 @@ const AuditoriumDesignProject = () => {
 
               <StatStrip stats={c.uiStats.map((s) => ({ value: s.value, label: s.label }))} />
 
-              <figure className="mt-10 mb-16">
-                <AppWindow>
-                  <img src={uiControl} alt={c.uiMainCaption} className="w-full h-auto block" loading="lazy" />
-                </AppWindow>
+              <figure className="mt-10 mb-20">
+                <ThemedShot
+                  dark={uiControlDark}
+                  light={uiControlLight}
+                  alt={c.uiMainCaption}
+                  label={c.shotLabel}
+                  groupLabel={c.themeLabel}
+                  names={c.themeNames}
+                />
                 <figcaption className="text-sm text-muted-foreground mt-3 max-w-4xl">{c.uiMainCaption}</figcaption>
               </figure>
 
-              <h3 className="text-xl font-semibold text-primary mb-6">{c.decisionsTitle}</h3>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
+              {/* Pass 1: the June groundwork the rebrand was built on */}
+              <div className="grid lg:grid-cols-3 gap-6 lg:gap-10 mb-16">
+                <PassHeading label={c.groundwork.label} title={c.groundwork.title} body={c.groundwork.body} />
+                <ul className="lg:col-span-2 grid sm:grid-cols-2 gap-3">
+                  {c.groundwork.items.map((item) => (
+                    <li key={item} className="flex items-start gap-3 p-4 rounded-lg border border-border text-sm text-muted-foreground leading-relaxed">
+                      <span className="mt-1.5 w-1.5 h-1.5 flex-shrink-0 bg-accent" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Pass 2: the V2 brand rollout */}
+              <div className="max-w-2xl mb-6">
+                <PassHeading label={c.rollout.label} title={c.rollout.title} body={c.rollout.body} />
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 {c.decisions.map((d, i) => (
                   <div key={d.title} className="p-5 rounded-lg bg-secondary/20 border border-border">
-                    <p className="text-xs text-accent mb-2" style={MONO}>
+                    <p className="text-xs text-primary/70 dark:text-accent mb-2" style={MONO}>
                       {String(i + 1).padStart(2, "0")}
                     </p>
                     <p className="font-medium text-foreground mb-2">{d.title}</p>
@@ -300,9 +370,30 @@ const AuditoriumDesignProject = () => {
                 ))}
               </div>
 
+              <figure className="mb-20">
+                <div className="rounded-xl overflow-hidden border border-border p-4 md:p-6" style={{ backgroundColor: PAPER }}>
+                  <img src={uiIcons} alt={c.iconsCaption} className="w-full h-auto block" loading="lazy" />
+                </div>
+                <figcaption className="text-sm text-muted-foreground mt-3">{c.iconsCaption}</figcaption>
+              </figure>
+
+              {/* Home tab: where the UI and the CAD meet */}
+              <div className="grid lg:grid-cols-5 gap-8 lg:gap-10 items-center mb-20">
+                <div className="lg:col-span-2">
+                  <h3 className="text-xl font-semibold text-primary mb-4">{c.homeTitle}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{c.homeBody}</p>
+                </div>
+                <figure className="lg:col-span-3">
+                  <AppWindow>
+                    <img src={uiHome} alt={c.homeCaption} className="w-full h-auto block" loading="lazy" />
+                  </AppWindow>
+                  <figcaption className="text-sm text-muted-foreground mt-3">{c.homeCaption}</figcaption>
+                </figure>
+              </div>
+
               <div className="grid md:grid-cols-2 gap-6 mb-16">
                 <figure>
-                  <AppWindow>
+                  <AppWindow light>
                     <img src={uiVenues} alt={c.venuesCaption} className="w-full h-auto block" loading="lazy" />
                   </AppWindow>
                   <figcaption className="text-sm text-muted-foreground mt-3">{c.venuesCaption}</figcaption>
@@ -470,7 +561,7 @@ const AuditoriumDesignProject = () => {
 
 /** Small numbered kicker above each half of the page: "01 — UI", "02 — CAD". */
 const SectionEyebrow = ({ index, label }: { index: string; label: string }) => (
-  <p className="text-xs uppercase tracking-[0.25em] text-accent mb-3" style={MONO}>
+  <p className="text-xs uppercase tracking-[0.25em] text-primary/70 dark:text-accent mb-3" style={MONO}>
     {index} — {label}
   </p>
 );
@@ -501,16 +592,97 @@ const StatStrip = ({
   </div>
 );
 
-/** Minimal window chrome so dashboard screenshots read as an app, not a photo. */
-const AppWindow = ({ children }: { children: ReactNode }) => (
-  <div className="rounded-xl overflow-hidden border border-border shadow-2xl bg-[#0b0c10]">
-    <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/10">
-      <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-      <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-      <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+/** Mono date kicker + title + one line, heading each of the two UI passes. */
+const PassHeading = ({ label, title, body }: { label: string; title: string; body: string }) => (
+  <div>
+    <p className="text-xs uppercase tracking-[0.2em] text-primary/70 dark:text-accent mb-2" style={MONO}>
+      {label}
+    </p>
+    <h3 className="text-xl font-semibold text-primary mb-2">{title}</h3>
+    <p className="text-muted-foreground leading-relaxed">{body}</p>
+  </div>
+);
+
+/** Minimal window chrome so dashboard screenshots read as an app, not a photo.
+ *  `light` matches the chrome to a light-theme screenshot. */
+const AppWindow = ({ children, light = false }: { children: ReactNode; light?: boolean }) => (
+  <div
+    className={`rounded-xl overflow-hidden border border-border shadow-2xl transition-colors duration-300 ${
+      light ? "bg-[#F4F1EC]" : "bg-[#0b0b0c]"
+    }`}
+  >
+    <div className={`flex items-center gap-1.5 px-3 py-2 border-b ${light ? "border-black/10" : "border-white/10"}`}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} className={`w-2.5 h-2.5 rounded-full ${light ? "bg-black/15" : "bg-white/20"}`} />
+      ))}
     </div>
     {children}
   </div>
 );
+
+/** One screenshot per dashboard theme, stacked in a single grid cell and
+ *  cross-faded, so switching never shifts the layout. */
+const ThemedShot = ({
+  dark,
+  light,
+  alt,
+  label,
+  groupLabel,
+  names,
+}: {
+  dark: string;
+  light: string;
+  alt: string;
+  label: string;
+  groupLabel: string;
+  names: [string, string];
+}) => {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const shots = [
+    { key: "dark" as const, src: dark },
+    { key: "light" as const, src: light },
+  ];
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-4 mb-3">
+        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground" style={MONO}>
+          {label}
+        </p>
+        <div role="group" aria-label={groupLabel} className="inline-flex rounded-full border border-border p-0.5">
+          {shots.map((s, i) => (
+            <button
+              key={s.key}
+              type="button"
+              aria-pressed={theme === s.key}
+              onClick={() => setTheme(s.key)}
+              className={`px-3 py-1 rounded-full text-xs transition-colors ${
+                theme === s.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
+              style={MONO}
+            >
+              {names[i]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <AppWindow light={theme === "light"}>
+        <div className="grid">
+          {shots.map((s) => (
+            <img
+              key={s.key}
+              src={s.src}
+              alt={theme === s.key ? alt : ""}
+              aria-hidden={theme !== s.key}
+              className={`[grid-area:1/1] w-full h-auto block transition-opacity duration-300 ${
+                theme === s.key ? "opacity-100" : "opacity-0"
+              }`}
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </AppWindow>
+    </div>
+  );
+};
 
 export default AuditoriumDesignProject;
