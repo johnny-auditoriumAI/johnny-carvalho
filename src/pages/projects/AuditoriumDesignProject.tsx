@@ -40,13 +40,13 @@ const AuditoriumDesignProject = () => {
       subtitle:
         "The two surfaces of an automated stage-lighting product: the dashboard an operator drives mid-show, and the enclosure that sits in the venue.",
       overview:
-        "Auditorium AI listens to a venue's music and drives its DMX lighting rig automatically. An operator still needs to see what the system is doing and step in when the room calls for it, and the hardware has to be set up by people who are not lighting technicians. During my summer as Lead Design Engineer I worked on both ends of that: the operator dashboard, and the CAD for the box it runs on.",
+        "Auditorium AI listens to a venue's music and drives its DMX lighting rig automatically. An operator still needs to see what the system is doing and step in when the room calls for it, and the hardware has to be set up by people who are not lighting technicians. During my summer as Lead Design Engineer I worked on both ends of that: the operator dashboard and the brand it wears, and the CAD for the box it runs on.",
       uiTitle: "The Operator Console",
       uiIntro:
-        "I worked on the dashboard's frontend in two passes, 71 commits in all, pairing with an AI coding assistant for implementation. From June 2 to 13 I made the existing screen legible under pressure. From June 26 to July 5 I rolled the V2 “Quiet Revision” brand out across every surface of the app. Everything below is the current build, shown with demo data.",
+        "I worked on the dashboard's frontend in two passes, 71 commits in all, pairing with an AI coding assistant for implementation. From June 2 to 13 I made the existing screen legible under pressure. Then I designed the V2 “Quiet Revision” brand and its icon set, and between June 26 and July 5 rolled them out across every surface of the app. Everything below is the current build, shown with demo data.",
       uiStats: [
         { value: "71", label: "frontend commits, June–July 2026" },
-        { value: "59", label: "branded icons, no generic ones left" },
+        { value: "59", label: "icons I designed, no generic ones left" },
         { value: "2", label: "themes, light and dark" },
         { value: "1", label: "accent colour: rust" },
       ],
@@ -68,13 +68,13 @@ const AuditoriumDesignProject = () => {
       },
       rollout: {
         label: "June 26 – July 5",
-        title: "The V2 rollout",
-        body: "The second pass took the V2 brand from a single tab to the whole app.",
+        title: "The V2 brand",
+        body: "I designed the V2 brand, then shipped it from a single tab to the whole app.",
       },
       decisions: [
         {
           title: "One brand on every surface",
-          body: "I applied the V2 brand to the Home tab first, then rolled it across the app: sidebar and top bar, Control Manager, Venue Manager, boot screens, billing and settings, and the rig canvas, all on one token set. The old purple gradients were purged.",
+          body: "I launched the brand on the Home tab first, then rolled it across the app: sidebar and top bar, Control Manager, Venue Manager, boot screens, billing and settings, and the rig canvas, all on one token set. The old purple gradients were purged.",
         },
         {
           title: "Two typefaces, one job each",
@@ -89,15 +89,15 @@ const AuditoriumDesignProject = () => {
           body: "Gradient action buttons were flattened to solid fills. The audio visualiser became 24 flat rust bars, one per band of the planned spectrum payload, with amplitude read through height and opacity.",
         },
         {
-          title: "A branded icon set",
-          body: "59 icons on one contract (24 px grid, 2 px stroke, squared terminals), mirrored from the Figma source and wired through every screen. The only inline SVGs left are the logo and the rig's fixture shapes, which are data, not chrome.",
+          title: "An icon set of my own",
+          body: "I drew 59 icons in Figma on one contract (24 px grid, 2 px stroke, squared terminals, circles only where the subject is round), then mirrored them into code and wired them through every screen. The only inline SVGs left are the logo and the rig's fixture shapes, which are data, not chrome.",
         },
         {
           title: "Shape carries meaning",
           body: "Static status tags use a square marker. The round, pulsing dot is reserved for LIVE, so a red status tag can't be mistaken for the live indicator.",
         },
       ],
-      iconsCaption: "The icon set as it ships: 59 icons, rendered from the dashboard's source. IconLive carries the set's only rust accent.",
+      iconsCaption: "The icon set I designed, as it ships: 59 icons rendered from the dashboard's source. The live indicator carries the set's only rust accent.",
       homeTitle: "The box on the home screen",
       homeBody:
         "The dashboard opens on the edge box itself. The Home tab renders the enclosure in 3D in the browser: it leans toward the cursor, sits on a contact shadow, and its status LED blinks while a show is live. It is the same model as the CAD in the next section, so the first thing an operator sees is the hardware sitting in their booth.",
@@ -135,8 +135,8 @@ const AuditoriumDesignProject = () => {
         "Generated from the same CAD: third-angle top, front and right views with an isometric. Dimensions in millimetres, measured from the model.",
       contributions: [
         "71 frontend commits on the operator dashboard",
-        "App-wide rollout of the V2 brand, light and dark",
-        "59-icon branded set replacing every generic icon",
+        "V2 brand design and app-wide rollout, light and dark",
+        "59-icon set designed in Figma, replacing every generic icon",
         "3D edge-box Home tab with a live status LED",
         "Three-level surface ramp replacing ~14 greys",
         "Stage viewer redesign with pan and zoom",
@@ -145,9 +145,9 @@ const AuditoriumDesignProject = () => {
         "Component packaging and panel layout",
         "3D-printed body and lid",
       ],
-      tools: ["Fusion 360", "3D Printing", "React", "TypeScript", "CSS", "p5.js (WebGL)", "Responsive Design", "Interaction Design", "Git"],
+      tools: ["Figma", "Fusion 360", "3D Printing", "React", "TypeScript", "CSS", "p5.js (WebGL)", "Responsive Design", "Interaction Design", "Git"],
       reflection:
-        "Working on the screen and the box in the same summer made the overlap obvious: both are interfaces for someone with their hands full in a dark room. On the dashboard, most of the gains came from taking things away: fourteen greys down to three, gradients flattened to one rust accent, generic icons replaced by one consistent set. On the enclosure the pressure ran the other way, fitting everything the software needs into one printed shell with every connector reachable from outside. The two met on the Home tab, where the box is the first thing the operator sees. In both cases the job was the same: decide what the operator should never have to think about.",
+        "Working on the screen and the box in the same summer made the overlap obvious: both are interfaces for someone with their hands full in a dark room. On the dashboard, most of the gains came from taking things away: fourteen greys down to three, gradients flattened to one rust accent, generic icons replaced by a set I drew for the brand. On the enclosure the pressure ran the other way, fitting everything the software needs into one printed shell with every connector reachable from outside. The two met on the Home tab, where the box is the first thing the operator sees. In both cases the job was the same: decide what the operator should never have to think about.",
       experienceLink: "Read about the full internship",
     },
     pt: {
@@ -158,13 +158,13 @@ const AuditoriumDesignProject = () => {
       subtitle:
         "As duas superfícies de um produto de iluminação cênica automatizada: o painel que o operador conduz durante o show e o invólucro que fica no local do evento.",
       overview:
-        "A Auditorium AI ouve a música de um local e controla automaticamente seu rig de iluminação DMX. Mesmo assim, o operador precisa ver o que o sistema está fazendo e intervir quando o público pede, e o hardware precisa ser instalado por pessoas que não são técnicos de iluminação. Durante meu verão como Engenheiro de Design Líder trabalhei nas duas pontas: o painel do operador e o CAD da caixa em que ele roda.",
+        "A Auditorium AI ouve a música de um local e controla automaticamente seu rig de iluminação DMX. Mesmo assim, o operador precisa ver o que o sistema está fazendo e intervir quando o público pede, e o hardware precisa ser instalado por pessoas que não são técnicos de iluminação. Durante meu verão como Engenheiro de Design Líder trabalhei nas duas pontas: o painel do operador e a marca que ele veste, e o CAD da caixa em que ele roda.",
       uiTitle: "O Console do Operador",
       uiIntro:
-        "Trabalhei no frontend do painel em duas etapas, 71 commits no total, com um assistente de programação com IA na implementação. De 2 a 13 de junho tornei a tela existente legível sob pressão. De 26 de junho a 5 de julho levei a marca V2 “Quiet Revision” para todas as superfícies do app. Tudo o que aparece abaixo é a versão atual, com dados de demonstração.",
+        "Trabalhei no frontend do painel em duas etapas, 71 commits no total, com um assistente de programação com IA na implementação. De 2 a 13 de junho tornei a tela existente legível sob pressão. Depois projetei a marca V2 “Quiet Revision” e seu conjunto de ícones, e entre 26 de junho e 5 de julho levei os dois para todas as superfícies do app. Tudo o que aparece abaixo é a versão atual, com dados de demonstração.",
       uiStats: [
         { value: "71", label: "commits no frontend, junho e julho de 2026" },
-        { value: "59", label: "ícones da marca, nenhum genérico restante" },
+        { value: "59", label: "ícones que projetei, nenhum genérico restante" },
         { value: "2", label: "temas, claro e escuro" },
         { value: "1", label: "cor de destaque: rust" },
       ],
@@ -186,13 +186,13 @@ const AuditoriumDesignProject = () => {
       },
       rollout: {
         label: "26 de junho – 5 de julho",
-        title: "A implantação da V2",
-        body: "A segunda etapa levou a marca V2 de uma única aba para o app inteiro.",
+        title: "A marca V2",
+        body: "Projetei a marca V2 e depois a levei de uma única aba para o app inteiro.",
       },
       decisions: [
         {
           title: "Uma marca em todas as superfícies",
-          body: "Apliquei a marca V2 primeiro na aba Home e depois no app inteiro: barras lateral e superior, Control Manager, Venue Manager, telas de inicialização, cobrança e configurações, e o canvas do rig, tudo sobre um único conjunto de tokens. Os antigos gradientes roxos saíram.",
+          body: "Lancei a marca primeiro na aba Home e depois no app inteiro: barras lateral e superior, Control Manager, Venue Manager, telas de inicialização, cobrança e configurações, e o canvas do rig, tudo sobre um único conjunto de tokens. Os antigos gradientes roxos saíram.",
         },
         {
           title: "Duas fontes, cada uma com uma função",
@@ -207,15 +207,15 @@ const AuditoriumDesignProject = () => {
           body: "Os botões de ação com gradiente viraram cores sólidas. O visualizador de áudio virou 24 barras rust retas, uma por banda do espectro planejado, com a amplitude lida pela altura e pela opacidade.",
         },
         {
-          title: "Um conjunto de ícones da marca",
-          body: "59 ícones sobre um mesmo contrato (grade de 24 px, traço de 2 px, terminais retos), espelhados da fonte no Figma e aplicados em todas as telas. Os únicos SVGs inline que restaram são o logo e as formas dos refletores no rig, que são dados, não interface.",
+          title: "Ícones próprios",
+          body: "Desenhei 59 ícones no Figma sobre um mesmo contrato (grade de 24 px, traço de 2 px, terminais retos, círculos só quando o objeto é redondo), depois os espelhei no código e apliquei em todas as telas. Os únicos SVGs inline que restaram são o logo e as formas dos refletores no rig, que são dados, não interface.",
         },
         {
           title: "A forma carrega significado",
           body: "Tags de status estáticas usam um marcador quadrado. O ponto redondo pulsante fica reservado para LIVE, para que uma tag vermelha não seja confundida com o indicador ao vivo.",
         },
       ],
-      iconsCaption: "O conjunto de ícones como é entregue: 59 ícones renderizados a partir do código do painel. O IconLive tem o único detalhe rust do conjunto.",
+      iconsCaption: "O conjunto de ícones que projetei, como é entregue: 59 ícones renderizados a partir do código do painel. O indicador ao vivo tem o único detalhe rust do conjunto.",
       homeTitle: "A caixa na tela inicial",
       homeBody:
         "O painel abre na própria edge box. A aba Home renderiza o invólucro em 3D no navegador: ele se inclina na direção do cursor, apoia-se numa sombra de contato, e o LED de status pisca enquanto um show está ao vivo. É o mesmo modelo do CAD na próxima seção, então a primeira coisa que o operador vê é o hardware que está na cabine dele.",
@@ -253,8 +253,8 @@ const AuditoriumDesignProject = () => {
         "Gerada a partir do mesmo CAD: vistas superior, frontal e lateral direita no terceiro diedro, mais uma isométrica. Cotas em milímetros, medidas no modelo.",
       contributions: [
         "71 commits no frontend do painel do operador",
-        "Implantação da marca V2 no app inteiro, clara e escura",
-        "Conjunto de 59 ícones da marca substituindo todos os genéricos",
+        "Design da marca V2 e implantação no app inteiro, clara e escura",
+        "Conjunto de 59 ícones desenhado no Figma, substituindo todos os genéricos",
         "Aba Home com a edge box em 3D e LED de status ao vivo",
         "Escala de três superfícies substituindo ~14 cinzas",
         "Redesign do visualizador do palco com pan e zoom",
@@ -263,9 +263,9 @@ const AuditoriumDesignProject = () => {
         "Acomodação dos componentes e layout dos painéis",
         "Corpo e tampa impressos em 3D",
       ],
-      tools: ["Fusion 360", "Impressão 3D", "React", "TypeScript", "CSS", "p5.js (WebGL)", "Design Responsivo", "Design de Interação", "Git"],
+      tools: ["Figma", "Fusion 360", "Impressão 3D", "React", "TypeScript", "CSS", "p5.js (WebGL)", "Design Responsivo", "Design de Interação", "Git"],
       reflection:
-        "Trabalhar na tela e na caixa no mesmo verão deixou a sobreposição evidente: as duas são interfaces para alguém com as mãos ocupadas numa sala escura. No painel, a maior parte dos ganhos veio de tirar coisas: quatorze cinzas viraram três, gradientes viraram um único destaque rust, ícones genéricos viraram um conjunto consistente. No invólucro a pressão foi no sentido contrário, encaixar tudo o que o software precisa numa única carcaça impressa com todos os conectores acessíveis por fora. Os dois se encontraram na aba Home, onde a caixa é a primeira coisa que o operador vê. Nos dois casos o trabalho foi o mesmo: decidir no que o operador nunca deveria precisar pensar.",
+        "Trabalhar na tela e na caixa no mesmo verão deixou a sobreposição evidente: as duas são interfaces para alguém com as mãos ocupadas numa sala escura. No painel, a maior parte dos ganhos veio de tirar coisas: quatorze cinzas viraram três, gradientes viraram um único destaque rust, ícones genéricos viraram um conjunto que desenhei para a marca. No invólucro a pressão foi no sentido contrário, encaixar tudo o que o software precisa numa única carcaça impressa com todos os conectores acessíveis por fora. Os dois se encontraram na aba Home, onde a caixa é a primeira coisa que o operador vê. Nos dois casos o trabalho foi o mesmo: decidir no que o operador nunca deveria precisar pensar.",
       experienceLink: "Leia sobre o estágio completo",
     },
   };
